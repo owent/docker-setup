@@ -57,7 +57,19 @@ if [[ -z "$POSTGRES_MAX_WAL_SENDERS" ]]; then
 fi
 
 if [[ -z "$POSTGRES_FSYNC" ]]; then
-  POSTGRES_FSYNC=off
+  POSTGRES_FSYNC=on
+fi
+
+if [[ -z "$POSTGRES_SYNCHRONOUS_COMMIT" ]]; then
+  POSTGRES_SYNCHRONOUS_COMMIT=off
+fi
+
+if [[ -z "$POSTGRES_WAL_WRITER_DELAY" ]]; then
+  POSTGRES_WAL_WRITER_DELAY=10000ms
+fi
+
+if [[ -z "$POSTGRES_CHECKPOINT_TIMEOUT" ]]; then
+  POSTGRES_CHECKPOINT_TIMEOUT=30min
 fi
 
 if [[ -z "$POSTGRES_RANDOM_PAGE_COST" ]]; then
@@ -158,6 +170,9 @@ POSTGRES_POD_ARGS=(
   -c wal_level=$POSTGRES_WAL_LEVEL
   -c max_wal_senders=$POSTGRES_MAX_WAL_SENDERS
   -c fsync=$POSTGRES_FSYNC
+  -c synchronous_commit=$POSTGRES_SYNCHRONOUS_COMMIT
+  -c wal_writer_delay=$POSTGRES_WAL_WRITER_DELAY
+  -c checkpoint_timeout=$POSTGRES_CHECKPOINT_TIMEOUT
   -c logging_collector=on
   -c log_min_duration_statement=1000
   -c track_activities=on

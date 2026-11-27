@@ -60,7 +60,19 @@ if [[ -z "$POSTGRESQL_MAX_WAL_SENDERS" ]]; then
 fi
 
 if [[ "x$POSTGRESQL_FSYNC" == "x" ]]; then
-  POSTGRESQL_FSYNC=off
+  POSTGRESQL_FSYNC=on
+fi
+
+if [[ "x$POSTGRESQL_SYNCHRONOUS_COMMIT" == "x" ]]; then
+  POSTGRESQL_SYNCHRONOUS_COMMIT=off
+fi
+
+if [[ "x$POSTGRESQL_WAL_WRITER_DELAY" == "x" ]]; then
+  POSTGRESQL_WAL_WRITER_DELAY=10000ms
+fi
+
+if [[ "x$POSTGRESQL_CHECKPOINT_TIMEOUT" == "x" ]]; then
+  POSTGRESQL_CHECKPOINT_TIMEOUT=30min
 fi
 
 if [[ "x$POSTGRESQL_RANDOM_PAGE_COST" == "x" ]]; then
@@ -153,6 +165,9 @@ podman run -d --name postgres-db-upgrade-from --security-opt label=disable \
   -c wal_level=$POSTGRESQL_WAL_LEVEL \
   -c max_wal_senders=$POSTGRESQL_MAX_WAL_SENDERS \
   -c fsync=$POSTGRESQL_FSYNC \
+  -c synchronous_commit=$POSTGRESQL_SYNCHRONOUS_COMMIT \
+  -c wal_writer_delay=$POSTGRESQL_WAL_WRITER_DELAY \
+  -c checkpoint_timeout=$POSTGRESQL_CHECKPOINT_TIMEOUT \
   -c logging_collector=on \
   -c log_min_duration_statement=1000 \
   -c track_activities=on \
@@ -172,6 +187,9 @@ podman run -d --name postgres-db-upgrade-to --security-opt label=disable \
   -c wal_level=$POSTGRESQL_WAL_LEVEL \
   -c max_wal_senders=$POSTGRESQL_MAX_WAL_SENDERS \
   -c fsync=$POSTGRESQL_FSYNC \
+  -c synchronous_commit=$POSTGRESQL_SYNCHRONOUS_COMMIT \
+  -c wal_writer_delay=$POSTGRESQL_WAL_WRITER_DELAY \
+  -c checkpoint_timeout=$POSTGRESQL_CHECKPOINT_TIMEOUT \
   -c logging_collector=on \
   -c log_min_duration_statement=1000 \
   -c track_activities=on \
