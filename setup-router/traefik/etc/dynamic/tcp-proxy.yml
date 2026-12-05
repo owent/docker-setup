@@ -17,6 +17,10 @@
 # ============================================================================
 
 tcp:
+  # 终止超时 (对应 HAProxy 的 timeout tunnel)
+  serversTransports:
+    generic-tcp-transport:
+      terminationDelay: 100
   # ==========================================================================
   # TCP 路由
   # ==========================================================================
@@ -62,8 +66,7 @@ tcp:
         # 启用 ProxyProtocol (后端需要支持)
         # proxyProtocol:
         #   version: 2
-        # 终止超时 (对应 HAProxy 的 timeout tunnel)
-        terminationDelay: 100
+        serversTransport: generic-tcp-transport
 
     # --- 数据库代理示例 ---
     # db-service:
